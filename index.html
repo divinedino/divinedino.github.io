@@ -1273,7 +1273,7 @@
         </div>
         <form class="contact-form" id="inquiryForm">
           <div class="topic-pills" id="topicPills">
-            <button type="button" class="topic-pill on" data-topic="ML / AI Project">ML / AI Project</button>
+            <button type="button" class="topic-pill" data-topic="ML / AI Project">ML / AI Project</button>
             <button type="button" class="topic-pill" data-topic="Engineering Role">Engineering Role</button>
             <button type="button" class="topic-pill" data-topic="Collaboration">Collaboration</button>
           </div>
@@ -1523,23 +1523,30 @@
       };
 
       /* Quick Inquiry Form */
-      var activeTopic = "ML / AI Project";
+      var activeTopic = "";
       document.getElementById("topicPills").addEventListener("click", function (e) {
         var pill = e.target.closest(".topic-pill"); if (!pill) return;
+        var wasOn = pill.classList.contains("on");
         this.querySelectorAll(".topic-pill").forEach(function (el) { el.classList.remove("on") });
-        pill.classList.add("on");
-        activeTopic = pill.dataset.topic;
+        if (wasOn) {
+          activeTopic = "";
+        } else {
+          pill.classList.add("on");
+          activeTopic = pill.dataset.topic;
+        }
       });
       document.getElementById("inquiryForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var name = document.getElementById("inqName").value.trim();
         var from = document.getElementById("inqFrom").value.trim();
         var msg = document.getElementById("inqMsg").value.trim();
-        var brief = "[" + activeTopic + "] From: " + name + " (" + from + ")\n\n" + msg;
+        var prefix = activeTopic ? ("[" + activeTopic + "] ") : "";
+        var brief = prefix + "From: " + name + " (" + from + ")\n\n" + msg;
+        var subject = (activeTopic || "Portfolio Inquiry") + " — " + name;
         if (navigator.clipboard) navigator.clipboard.writeText(brief);
         if (ME.email) {
           var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(ME.email) +
-            "&su=" + encodeURIComponent(activeTopic + " — " + name) +
+            "&su=" + encodeURIComponent(subject) +
             "&body=" + encodeURIComponent(brief);
           window.open(gmailUrl, "_blank", "noopener");
           toast("Opening Gmail (message also copied!)");
