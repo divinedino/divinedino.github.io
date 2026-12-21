@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -8,6 +8,18 @@
   <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
   <meta name="description"
     content="Anedo Divine (divine_dino) — Practical machine learning and AI applications, from explainable web tools to offline-first systems.">
+  <link rel="canonical" href="https://divinedino.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://divinedino.github.io/">
+  <meta property="og:title" content="divine_dino — Anedo Divine | ML &amp; AI Projects">
+  <meta property="og:description"
+    content="Practical machine learning and AI applications — from explainable web tools to offline-first systems.">
+  <meta property="og:image" content="https://divinedino.github.io/assets/logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="divine_dino — Anedo Divine | ML &amp; AI Projects">
+  <meta name="twitter:description"
+    content="Practical machine learning and AI applications — from explainable web tools to offline-first systems.">
+  <meta name="twitter:image" content="https://divinedino.github.io/assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -15,14 +27,16 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg: #06080d;
-      --surface: #0c111c;
+      --bg: #05070c;
+      --surface: #0b101b;
       --surface-2: #111827;
-      --line: rgba(255, 255, 255, .09);
-      --line-strong: rgba(255, 255, 255, .18);
+      --line: rgba(255, 255, 255, .08);
+      --line-strong: rgba(255, 255, 255, .17);
       --ink: #f4f7fb;
       --muted: #9aa8bc;
       --accent: #3d8fe0;
+      --accent-2: #7c5cff;
+      --emerald: #34d399;
     }
 
     * {
@@ -181,9 +195,12 @@
     .hero {
       position: relative;
       background:
-        radial-gradient(circle at 74% 45%, rgba(61, 143, 224, .16) 0%, transparent 48%),
-        radial-gradient(circle at 18% 20%, rgba(124, 92, 255, .10) 0%, transparent 42%),
+        radial-gradient(circle at 74% 45%, rgba(61, 143, 224, .18) 0%, transparent 48%),
+        radial-gradient(circle at 18% 20%, rgba(124, 92, 255, .12) 0%, transparent 42%),
+        linear-gradient(to bottom, rgba(255, 255, 255, .02) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255, 255, 255, .02) 1px, transparent 1px),
         var(--bg);
+      background-size: auto, auto, 44px 44px, 44px 44px, auto;
       border-bottom: 1px solid var(--line);
       overflow: hidden;
     }
@@ -306,28 +323,36 @@
     /* Snapshot Strip */
     .strip {
       border-bottom: 1px solid var(--line);
-      background: rgba(12, 17, 28, .48)
+      background: rgba(11, 16, 27, .65);
     }
 
     .strip-grid {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 24px;
+      padding: 22px 24px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
+      gap: 16px;
+    }
+
+    .stat {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .02);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
     }
 
     .stat b {
       display: block;
       font-family: "Space Grotesk", sans-serif;
-      font-size: 24px;
+      font-size: 22px;
       color: var(--ink);
       letter-spacing: -.02em
     }
 
     .stat span {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted)
     }
 
@@ -412,7 +437,7 @@
     .proj {
       position: relative;
       overflow: hidden;
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(17, 24, 39, .55) 0%, var(--surface) 100%);
       border: 1px solid var(--line);
       border-top: 3px solid var(--c);
       border-radius: 16px;
@@ -421,6 +446,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
       transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
     }
 
@@ -696,21 +722,131 @@
       color: var(--ink)
     }
 
+    /* Process & FAQ */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(17, 24, 39, .5) 0%, var(--surface) 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 24px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--line-strong);
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #7cc4ff;
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(124, 196, 255, .25);
+      background: rgba(61, 143, 224, .1);
+      margin-bottom: 14px;
+    }
+
+    .step-card h3 {
+      margin: 0 0 8px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 19px;
+      letter-spacing: -.015em;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color .18s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--line-strong);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 18px 22px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 15.5px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #7cc4ff;
+      transition: transform .2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(45deg);
+    }
+
+    .faq-item .faq-body {
+      padding: 0 22px 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
     /* Contact */
     .contact {
       padding: 86px 0 56px
     }
 
     .contact-box {
-      background: radial-gradient(circle at 85% 20%, rgba(61, 143, 224, .16) 0%, transparent 48%), var(--surface);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(61, 143, 224, .16) 0%, transparent 48%),
+        radial-gradient(circle at 12% 85%, rgba(124, 92, 255, .10) 0%, transparent 45%),
+        var(--surface);
       border: 1px solid var(--line-strong);
       border-radius: 20px;
-      padding: 44px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
+      padding: 42px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
     }
 
     .contact-box h2 {
@@ -721,9 +857,9 @@
     }
 
     .contact-box p {
-      margin: 0;
+      margin: 0 0 22px;
       color: var(--muted);
-      max-width: 480px;
+      max-width: 460px;
       font-size: 15px
     }
 
@@ -731,6 +867,80 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px
+    }
+
+    .contact-form {
+      background: rgba(6, 9, 15, .65);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .03);
+      color: var(--ink);
+      font: 400 13.5px "DM Sans", system-ui, sans-serif;
+      transition: border-color .16s ease, background .16s ease;
+    }
+
+    .field:focus {
+      outline: none;
+      border-color: #60a5fa;
+      background: rgba(255, 255, 255, .05);
+    }
+
+    textarea.field {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .topic-pill {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .03);
+      color: var(--muted);
+      font: 500 12px "DM Sans", system-ui, sans-serif;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .topic-pill.on {
+      background: rgba(61, 143, 224, .18);
+      border-color: #60a5fa;
+      color: #e2eeff;
+    }
+
+    .form-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .form-note {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      color: #6f8096;
     }
 
     footer {
@@ -784,7 +994,9 @@
 
       .projects-grid,
       .stack-grid,
-      .about-grid {
+      .process-grid,
+      .about-grid,
+      .contact-box {
         grid-template-columns: 1fr
       }
 
@@ -793,13 +1005,31 @@
       }
 
       .contact-box {
-        padding: 28px
+        padding: 26px
       }
     }
 
     @media (max-width:600px) {
       .nav-links {
-        display: none
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        gap: 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        font-size: 12.5px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
       }
 
       .nav-inner {
@@ -859,6 +1089,7 @@
       <div class="nav-links">
         <a href="#work">Projects</a>
         <a href="#stack">Stack</a>
+        <a href="#process">Process</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </div>
@@ -874,7 +1105,7 @@
         <p class="lead">I'm Anedo Divine (<strong>divine_dino</strong>). I build practical machine learning and AI
           applications — from explainable web tools to offline-first systems.</p>
         <div class="hero-cta">
-          <a class="btn primary" href="#work">Browse 8 Shipped Projects ↓</a>
+          <a class="btn primary" href="#work">Explore Shipped Projects ↓</a>
           <a class="btn" href="https://github.com/divinedino" target="_blank" rel="noopener">github.com/divinedino ↗</a>
         </div>
         <div class="hero-note">Drag the 3D core to orbit · click a glowing node to jump to its repo</div>
@@ -883,7 +1114,7 @@
       <div class="stage-wrap" aria-label="Interactive 3D neural hardware core">
         <canvas id="hero-canvas"></canvas>
         <div class="stage-label">
-          <span class="stage-chip">8 PUBLIC REPOS · ML × AI</span>
+          <span class="stage-chip">FEATURED WORK · ML × AI</span>
           <div style="display:flex;gap:8px;align-items:center;pointer-events:auto">
             <span class="stage-chip" id="hoverLabel">Click a node to jump</span>
             <button type="button" class="stage-chip" id="orbitBtn" style="cursor:pointer;color:#7cc4ff">Pause</button>
@@ -895,7 +1126,7 @@
 
   <div class="strip">
     <div class="strip-grid">
-      <div class="stat"><b>8 Repos</b><span>Public projects on GitHub</span></div>
+      <div class="stat"><b>Open Source</b><span>Public ML &amp; AI repos on GitHub</span></div>
       <div class="stat"><b>Applied AI</b><span>LLM &amp; offline-first systems</span></div>
       <div class="stat"><b>Full-Stack ML</b><span>APIs &amp; interactive dashboards</span></div>
       <div class="stat"><b>Live Demo</b><span>Deployed ML web app</span></div>
@@ -911,7 +1142,7 @@
           <p>Every card below links directly to its public repository on GitHub — zero placeholders.</p>
         </div>
         <div class="filters" id="filters">
-          <button class="fbtn on" data-f="all">All (8)</button>
+          <button class="fbtn on" data-f="all">All</button>
           <button class="fbtn" data-f="ai">Offline AI</button>
           <button class="fbtn" data-f="ml">ML &amp; NLP</button>
           <button class="fbtn" data-f="app">Full-Stack &amp; Apps</button>
@@ -953,6 +1184,55 @@
     </div>
   </section>
 
+  <section class="block" id="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="eyebrow">How I Ship</div>
+        <h2>From raw data to usable systems.</h2>
+        <p>A practical engineering workflow focused on speed, explainability, and reliability.</p>
+      </div>
+      <div class="process-grid">
+        <div class="step-card reveal" style="--d:0ms">
+          <div class="step-num">01 · Scope &amp; Data</div>
+          <h3>Define constraints &amp; pipelines</h3>
+          <p>Audit the data, edge cases, and latency or privacy requirements (offline vs. cloud) before touching a
+            model.</p>
+        </div>
+        <div class="step-card reveal" style="--d:90ms">
+          <div class="step-num">02 · Model &amp; API</div>
+          <h3>Train, evaluate &amp; explain</h3>
+          <p>Build baseline-to-tuned models (XGBoost, FinBERT, scikit-learn, or local Ollama) wrapped in clean FastAPI
+            services with SHAP/word-level explanations.</p>
+        </div>
+        <div class="step-card reveal" style="--d:180ms">
+          <div class="step-num">03 · Ship &amp; UI</div>
+          <h3>Deliver full-stack tools</h3>
+          <p>Package everything into a responsive React, Streamlit, or desktop client with SQLite persistence so anyone
+            can actually run it.</p>
+        </div>
+      </div>
+
+      <div class="faq-list reveal" style="--d:120ms">
+        <details class="faq-item">
+          <summary>What kind of ML &amp; AI systems do you build?</summary>
+          <div class="faq-body">Practical applied ML and AI tools: explainable tabular classifiers (XGBoost + SHAP),
+            NLP/sentiment pipelines (FinBERT), local/offline LLM apps (Ollama), and full-stack FastAPI + React/Streamlit
+            web applications.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can your AI apps run 100% offline without external APIs?</summary>
+          <div class="faq-body">Yes. Projects like <strong>Fenwick</strong> and <strong>FridgeCook</strong> are built
+            local-first using Ollama and SQLite, so documents and data never leave the user's machine.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Are these production-ready builds or just Jupyter notebooks?</summary>
+          <div class="faq-body">Every project in the grid above is packaged as a runnable app or API with structured
+            backends, persistence, and interactive UIs—not isolated notebooks.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="about">
     <div class="wrap">
       <div class="about-grid">
@@ -982,13 +1262,31 @@
     <div class="wrap">
       <div class="contact-box reveal">
         <div>
+          <div class="status" style="margin-bottom:14px"><i></i><span>Open to ML / AI Engineering &amp;
+              Collaborations</span></div>
           <div class="eyebrow">Contact</div>
           <h2>Let's build something that ships.</h2>
-          <p>Interested in ML systems, applied AI collaborations, and engineering opportunities — explore the code on
-            GitHub or reach out to connect.
+          <p>Interested in ML systems, applied AI collaborations, or engineering roles — explore the code on GitHub or
+            send a quick project brief.
           </p>
+          <div class="contact-actions" id="contactActions"></div>
         </div>
-        <div class="contact-actions" id="contactActions"></div>
+        <form class="contact-form" id="inquiryForm">
+          <div class="topic-pills" id="topicPills">
+            <button type="button" class="topic-pill on" data-topic="ML / AI Project">ML / AI Project</button>
+            <button type="button" class="topic-pill" data-topic="Engineering Role">Engineering Role</button>
+            <button type="button" class="topic-pill" data-topic="Collaboration">Collaboration</button>
+          </div>
+          <div class="form-row">
+            <input class="field" id="inqName" type="text" placeholder="Your name" required>
+            <input class="field" id="inqFrom" type="text" placeholder="Email or @handle" required>
+          </div>
+          <textarea class="field" id="inqMsg" placeholder="Tell me what you're building or looking for..."
+            required></textarea>
+          <div class="form-foot">
+            <button type="submit" class="btn sm primary">Send Message ↗</button>
+          </div>
+        </form>
       </div>
       <footer>
         <span>© 2026 divine_dino · Anedo Divine</span>
@@ -1004,7 +1302,7 @@
   <script>
     (function () {
       /* ===== EDIT HERE: contact fields (empty fields stay hidden automatically) ===== */
-      var ME = { github: "https://github.com/divinedino", linkedin: "", email: "", resume: "" };
+      var ME = { github: "https://github.com/divinedino", linkedin: "https://www.linkedin.com/in/divine-anedo-94339b34a", email: "anedodivine464@gmail.com", resume: "" };
 
       var PROJECTS = [
         {
@@ -1216,6 +1514,29 @@
         if (navigator.clipboard) navigator.clipboard.writeText(ME.github);
         toast("Copied " + ME.github);
       };
+
+      /* Quick Inquiry Form */
+      var activeTopic = "ML / AI Project";
+      document.getElementById("topicPills").addEventListener("click", function (e) {
+        var pill = e.target.closest(".topic-pill"); if (!pill) return;
+        this.querySelectorAll(".topic-pill").forEach(function (el) { el.classList.remove("on") });
+        pill.classList.add("on");
+        activeTopic = pill.dataset.topic;
+      });
+      document.getElementById("inquiryForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("inqName").value.trim();
+        var from = document.getElementById("inqFrom").value.trim();
+        var msg = document.getElementById("inqMsg").value.trim();
+        var brief = "[" + activeTopic + "] From: " + name + " (" + from + ")\n\n" + msg;
+        if (ME.email) {
+          location.href = "mailto:" + ME.email + "?subject=" + encodeURIComponent(activeTopic + " — " + name) + "&body=" + encodeURIComponent(brief);
+          toast("Opening email client...");
+        } else {
+          if (navigator.clipboard) navigator.clipboard.writeText(brief);
+          toast("Brief copied! Reach out via GitHub.");
+        }
+      });
 
       /* ===== Embedded 3D Neural / Hardware Core (6 flagship nodes) ===== */
       var canvas = document.getElementById("hero-canvas"), stage = canvas.parentElement, hoverLabel = document.getElementById("hoverLabel");
