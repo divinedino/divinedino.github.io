@@ -1505,11 +1505,18 @@
       var ca = document.getElementById("contactActions");
       var cLinks = [["GitHub Profile", ME.github]]
         .concat(ME.linkedin ? [["LinkedIn", ME.linkedin]] : [])
-        .concat(ME.email ? [["Email", "mailto:" + ME.email]] : [])
         .concat(ME.resume ? [["Résumé", ME.resume]] : []);
       ca.innerHTML = cLinks.map(function (l, i) {
         return "<a class=\"btn" + (i ? "" : " primary") + "\" href=\"" + esc(l[1]) + "\" target=\"_blank\" rel=\"noopener\">" + esc(l[0]) + " ↗</a>";
-      }).join("") + "<button type=\"button\" class=\"btn\" id=\"copyGh\">Copy GitHub URL</button>";
+      }).join("") +
+        (ME.email ? "<button type=\"button\" class=\"btn\" id=\"copyEmail\">Copy Email</button>" : "") +
+        "<button type=\"button\" class=\"btn\" id=\"copyGh\">Copy GitHub URL</button>";
+      if (ME.email) {
+        document.getElementById("copyEmail").onclick = function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(ME.email);
+          toast("Copied " + ME.email);
+        };
+      }
       document.getElementById("copyGh").onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(ME.github);
         toast("Copied " + ME.github);
@@ -1529,11 +1536,14 @@
         var from = document.getElementById("inqFrom").value.trim();
         var msg = document.getElementById("inqMsg").value.trim();
         var brief = "[" + activeTopic + "] From: " + name + " (" + from + ")\n\n" + msg;
+        if (navigator.clipboard) navigator.clipboard.writeText(brief);
         if (ME.email) {
-          location.href = "mailto:" + ME.email + "?subject=" + encodeURIComponent(activeTopic + " — " + name) + "&body=" + encodeURIComponent(brief);
-          toast("Opening email client...");
+          var gmailUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(ME.email) +
+            "&su=" + encodeURIComponent(activeTopic + " — " + name) +
+            "&body=" + encodeURIComponent(brief);
+          window.open(gmailUrl, "_blank", "noopener");
+          toast("Opening Gmail (message also copied!)");
         } else {
-          if (navigator.clipboard) navigator.clipboard.writeText(brief);
           toast("Brief copied! Reach out via GitHub.");
         }
       });
