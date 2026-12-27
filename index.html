@@ -283,7 +283,7 @@
       height: 460px;
       border-radius: 20px;
       border: 1px solid var(--line);
-      background: radial-gradient(circle at 50% 45%, #121c30 0%, #080c15 72%);
+      background: radial-gradient(circle at 50% 42%, #0e1633 0%, #060814 78%);
       overflow: hidden;
       box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
     }
@@ -305,19 +305,161 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       pointer-events: none;
     }
 
     .stage-chip {
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(6, 9, 15, .76);
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(6, 9, 15, .78);
       border: 1px solid var(--line);
       backdrop-filter: blur(10px);
       font-family: "JetBrains Mono", monospace;
-      font-size: 10.5px;
+      font-size: 9.5px;
       color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .stage-btn {
+      cursor: pointer;
+      color: #7cc4ff;
+      transition: border-color .18s, background .18s, color .18s;
+    }
+
+    .stage-btn:hover {
+      border-color: rgba(124, 196, 255, .45);
+      background: rgba(14, 22, 42, .9);
+      color: #fff;
+    }
+
+    .stage-card {
+      position: absolute;
+      left: 14px;
+      bottom: 54px;
+      width: min(300px, calc(100% - 28px));
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(9, 14, 28, .86);
+      border: 1px solid rgba(148, 163, 184, .22);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, .55);
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 4;
+    }
+
+    .stage-card.open {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    .stage-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .stage-card-title {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stage-card-badge {
+      margin-top: 3px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .stage-card-thumb {
+      width: 62px;
+      height: 40px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid var(--line-strong);
+      flex: 0 0 auto;
+    }
+
+    .stage-card-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, .7);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-card-close:hover {
+      color: #fff;
+      border-color: var(--line-strong);
+    }
+
+    .stage-card-desc {
+      margin: 0 0 9px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .stage-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 10px;
+    }
+
+    .stage-card-tags span {
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid var(--line);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      color: #cbd5e1;
+    }
+
+    .stage-card-cta {
+      width: 100%;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(56, 189, 248, .35);
+      background: rgba(56, 189, 248, .12);
+      color: #e0f2fe;
+      font: 600 11.5px "DM Sans", sans-serif;
+      cursor: pointer;
+      transition: background .18s, border-color .18s;
+    }
+
+    .stage-card-cta:hover {
+      background: rgba(56, 189, 248, .22);
+      border-color: rgba(56, 189, 248, .65);
+    }
+
+    @media (max-width: 640px) {
+      .stage-hint {
+        display: none;
+      }
     }
 
     /* Snapshot Strip */
@@ -1111,13 +1253,15 @@
         <div class="hero-note">Drag the 3D core to orbit · click a glowing node to jump to its repo</div>
       </div>
 
-      <div class="stage-wrap" aria-label="Interactive 3D neural hardware core">
+      <div class="stage-wrap" aria-label="Interactive 3D project knowledge graph">
         <canvas id="hero-canvas"></canvas>
+        <div class="stage-card" id="stageCard" aria-live="polite"></div>
         <div class="stage-label">
-          <span class="stage-chip">FEATURED WORK · ML × AI</span>
-          <div style="display:flex;gap:8px;align-items:center;pointer-events:auto">
-            <span class="stage-chip" id="hoverLabel">Click a node to jump</span>
-            <button type="button" class="stage-chip" id="orbitBtn" style="cursor:pointer;color:#7cc4ff">Pause</button>
+          <span class="stage-chip">FEATURED WORK • ML × AI</span>
+          <span class="stage-chip stage-hint" id="hoverLabel">Click node · Drag to rotate</span>
+          <div style="display:flex;gap:5px;align-items:center;pointer-events:auto">
+            <button type="button" class="stage-chip stage-btn" id="orbitBtn">Pause</button>
+            <button type="button" class="stage-chip stage-btn" id="resetViewBtn">Reset</button>
           </div>
         </div>
       </div>
@@ -1567,208 +1711,268 @@
         }
       });
 
-      /* ===== Embedded 3D Project Knowledge Graph ===== */
-      var canvas = document.getElementById("hero-canvas"), stage = canvas.parentElement, hoverLabel = document.getElementById("hoverLabel");
+      /* ===== Embedded 3D Project Knowledge Graph (Isometric 3-Platform) ===== */
+      var canvas = document.getElementById("hero-canvas"), stage = canvas.parentElement;
+      var hoverLabel = document.getElementById("hoverLabel");
+      var stageCard = document.getElementById("stageCard");
       var T = THREE, ren;
       try { ren = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" }) } catch (e) { return }
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-      ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.2;
+      ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.25;
 
-      var scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 120);
-      cam.position.set(0, 8.4, 17.0);
+      var HOME_CAM = new T.Vector3(0, 12.0, 19.6);
+      var HOME_TGT = new T.Vector3(0, .15, 0);
+      var scene = new T.Scene(), cam = new T.PerspectiveCamera(45, 1, .1, 140);
+      cam.position.copy(HOME_CAM);
       var ctl = (typeof T.OrbitControls === "function")
         ? new T.OrbitControls(cam, canvas)
         : (function () {
-            var angle = 0, auto = true, dragging = false, lx = 0;
+            var angle = 0, auto = true, dragging = false, lx = 0, radiusXZ = 19.6;
             canvas.addEventListener("pointerdown", function (e) { dragging = true; lx = e.clientX; });
-            addEventListener("pointermove", function (e) { if (!dragging) return; angle -= (e.clientX - lx) * .008; lx = e.clientX; });
+            addEventListener("pointermove", function (e) { if (!dragging) return; angle -= (e.clientX - lx) * .007; lx = e.clientX; });
             addEventListener("pointerup", function () { dragging = false; });
             return {
               get autoRotate() { return auto; }, set autoRotate(v) { auto = v; },
-              autoRotateSpeed: .42, target: new T.Vector3(0, .35, .4),
+              autoRotateSpeed: .28, target: HOME_TGT.clone(),
+              reset: function () { angle = 0; cam.position.copy(HOME_CAM); this.target.copy(HOME_TGT); },
               update: function () {
-                if (auto && !dragging) angle += .0035;
-                cam.position.x = Math.sin(angle) * 17.0;
-                cam.position.z = Math.cos(angle) * 17.0;
+                if (auto && !dragging) angle += .0022;
+                cam.position.x = Math.sin(angle) * radiusXZ;
+                cam.position.z = Math.cos(angle) * radiusXZ;
                 cam.lookAt(this.target);
               }
             };
           })();
-      ctl.enableDamping = true; ctl.dampingFactor = .06; ctl.enablePan = false; ctl.enableZoom = false;
-      ctl.autoRotate = true; ctl.autoRotateSpeed = .42; ctl.target.set(0, .35, .4);
+      ctl.enableDamping = true; ctl.dampingFactor = .06; ctl.enablePan = true; ctl.enableZoom = false;
+      ctl.autoRotate = true; ctl.autoRotateSpeed = .28; ctl.target.copy(HOME_TGT);
 
-      function resizeStage() { var w = stage.clientWidth || 480, h = stage.clientHeight || 420; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
+      function resizeStage() { var w = stage.clientWidth || 480, h = stage.clientHeight || 460; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
       resizeStage(); addEventListener("resize", resizeStage);
 
-      scene.add(new T.HemisphereLight(0x88b4ff, 0x0b0f18, .82));
-      var keyL = new T.DirectionalLight(0xf0f6ff, 1.3); keyL.position.set(8, 14, 10); scene.add(keyL);
-      var rimL = new T.DirectionalLight(0x7c5cff, .95); rimL.position.set(-10, 6, -8); scene.add(rimL);
-      var underL = new T.DirectionalLight(0x3d8fe0, .45); underL.position.set(0, -10, 4); scene.add(underL);
-      var coreL = new T.PointLight(0x3d8fe0, 2.6, 22); coreL.position.set(0, 1.2, 0); scene.add(coreL);
+      scene.add(new T.HemisphereLight(0x93c5fd, 0x060814, .9));
+      var keyL = new T.DirectionalLight(0xf8fafc, 1.35); keyL.position.set(10, 18, 12); scene.add(keyL);
+      var rimL = new T.DirectionalLight(0xa855f7, 1.0); rimL.position.set(-12, 8, -10); scene.add(rimL);
+      var warmL = new T.PointLight(0xf59e0b, 1.5, 20); warmL.position.set(7.5, 3.5, 0); scene.add(warmL);
+      var cyanL = new T.PointLight(0x38bdf8, 1.6, 20); cyanL.position.set(-7.5, 3.5, 0); scene.add(cyanL);
+      var coreL = new T.PointLight(0xa855f7, 2.4, 22); coreL.position.set(0, 2.2, 0); scene.add(coreL);
 
       function makeGlowTex(hex) {
         var c = document.createElement("canvas"); c.width = 192; c.height = 192; var x = c.getContext("2d");
         var col = new T.Color(hex), r = Math.round(col.r * 255), g = Math.round(col.g * 255), b = Math.round(col.b * 255);
         var grad = x.createRadialGradient(96, 96, 2, 96, 96, 96);
-        grad.addColorStop(0, "rgba(" + r + "," + g + "," + b + ",.9)");
-        grad.addColorStop(.32, "rgba(" + r + "," + g + "," + b + ",.38)");
+        grad.addColorStop(0, "rgba(" + r + "," + g + "," + b + ",.95)");
+        grad.addColorStop(.35, "rgba(" + r + "," + g + "," + b + ",.38)");
         grad.addColorStop(1, "rgba(" + r + "," + g + "," + b + ",0)");
         x.fillStyle = grad; x.fillRect(0, 0, 192, 192);
         var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
       }
 
-      function makePCBTex() {
-        var c = document.createElement("canvas"); c.width = 512; c.height = 512; var x = c.getContext("2d");
-        x.fillStyle = "#0b1322"; x.fillRect(0, 0, 512, 512);
-        x.strokeStyle = "#1b3050"; x.lineWidth = 2.5;
-        for (var i = 32; i < 512; i += 32) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 512); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(512, i); x.stroke() }
-        x.strokeStyle = "#3d8fe0"; x.lineWidth = 4;
-        [[48, 256, 190, 256], [322, 256, 464, 256], [256, 48, 256, 190], [256, 322, 256, 464], [88, 88, 200, 200], [424, 88, 312, 200], [88, 424, 200, 312], [424, 424, 312, 312]].forEach(function (l) {
-          x.beginPath(); x.moveTo(l[0], l[1]); x.lineTo(l[2], l[3]); x.stroke();
-          x.fillStyle = "#93c5fd"; x.beginPath(); x.arc(l[0], l[1], 7, 0, Math.PI * 2); x.fill();
-        });
-        var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
-      }
-      function makeDieTex() {
-        var c = document.createElement("canvas"); c.width = 256; c.height = 256; var x = c.getContext("2d");
-        x.fillStyle = "#121a2a"; x.fillRect(0, 0, 256, 256);
-        x.strokeStyle = "#3d8fe0"; x.lineWidth = 3; x.strokeRect(16, 16, 224, 224);
-        x.fillStyle = "#e2eeff"; x.textAlign = "center"; x.font = "700 26px 'Space Grotesk',sans-serif"; x.fillText("divine_dino", 128, 124);
-        x.fillStyle = "#60a5fa"; x.font = "600 13px 'JetBrains Mono',monospace"; x.fillText("ML · AI CORE", 128, 150);
-        var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; return t;
-      }
-      function makeNodeLabel(title, col) {
+      function makeNodeLabel(title, col, small) {
         var c = document.createElement("canvas"); var x = c.getContext("2d");
-        var font = "700 25px 'Space Grotesk',sans-serif";
+        var font = small ? "600 20px 'JetBrains Mono',monospace" : "700 23px 'Space Grotesk',sans-serif";
         x.font = font;
-        var w = Math.max(220, Math.ceil(x.measureText(title).width) + 72);
-        c.width = w; c.height = 84;
-        x.fillStyle = "rgba(7,11,19,.84)"; x.strokeStyle = col; x.lineWidth = 3;
-        x.beginPath(); x.roundRect(10, 10, w - 20, 64, 16); x.fill(); x.stroke();
+        var pad = small ? 42 : 58;
+        var w = Math.max(small ? 120 : 180, Math.ceil(x.measureText(title).width) + pad);
+        var h = small ? 58 : 74;
+        c.width = w; c.height = h;
+        x.fillStyle = small ? "rgba(8,12,26,.9)" : "rgba(7,11,22,.88)";
+        x.strokeStyle = col; x.lineWidth = small ? 2 : 2.6;
+        x.beginPath(); x.roundRect(6, 6, w - 12, h - 12, small ? 12 : 15); x.fill(); x.stroke();
         x.fillStyle = "#f4f7fb"; x.textAlign = "center"; x.font = font;
-        x.fillText(title, w / 2, 51);
+        x.fillText(title, w / 2, small ? 36 : 45);
         var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding;
-        var s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, opacity: .88, depthTest: false }));
-        s.scale.set(w / 155, .54, 1); s.renderOrder = 6; return s;
+        var s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, opacity: .94, depthTest: false }));
+        s.scale.set(w / (small ? 145 : 138), small ? .40 : .52, 1); s.renderOrder = 8; return s;
       }
 
-      var grid = new T.GridHelper(34, 22, 0x274069, 0x121c2e);
-      grid.position.y = -2.25; grid.material.transparent = true; grid.material.opacity = .52; scene.add(grid);
+      var grid = new T.GridHelper(46, 28, 0x243b61, 0x0f172a);
+      grid.position.y = -2.1; grid.material.transparent = true; grid.material.opacity = .5; scene.add(grid);
 
-      function makeClusterPlate(w, d, col, title) {
+      function makeRoundedRectShape(w, d, r) {
+        var s = new T.Shape(), hw = w / 2, hd = d / 2;
+        s.moveTo(-hw + r, -hd);
+        s.lineTo(hw - r, -hd); s.quadraticCurveTo(hw, -hd, hw, -hd + r);
+        s.lineTo(hw, hd - r); s.quadraticCurveTo(hw, hd, hw - r, hd);
+        s.lineTo(-hw + r, hd); s.quadraticCurveTo(-hw, hd, -hw, hd - r);
+        s.lineTo(-hw, -hd + r); s.quadraticCurveTo(-hw, -hd, -hw + r, -hd);
+        return s;
+      }
+
+      function makePlatform(w, d, col, title, rotY, rotZ) {
         var grp = new T.Group();
-        var plateMat = new T.MeshPhysicalMaterial({
-          color: new T.Color(col), emissive: new T.Color(col), emissiveIntensity: .12,
-          transparent: true, opacity: .14, roughness: .25, metalness: .1, side: T.DoubleSide
+        grp.rotation.y = rotY || 0; grp.rotation.z = rotZ || 0;
+        var shape = makeRoundedRectShape(w, d, .55);
+        var geo = new T.ShapeGeometry(shape);
+        var mat = new T.MeshPhysicalMaterial({
+          color: new T.Color(col), emissive: new T.Color(col), emissiveIntensity: .14,
+          transparent: true, opacity: .15, roughness: .22, metalness: .12, side: T.DoubleSide
         });
-        var p1 = new T.Mesh(new T.PlaneGeometry(w, d), plateMat);
-        p1.rotation.x = -Math.PI / 2; grp.add(p1);
-        var p2 = new T.Mesh(new T.PlaneGeometry(w * .96, d * .96), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .07, side: T.DoubleSide }));
-        p2.rotation.x = -Math.PI / 2; p2.position.y = -.24; grp.add(p2);
-        var edges = new T.EdgesGeometry(new T.BoxGeometry(w, .02, d));
-        var wire = new T.LineSegments(edges, new T.LineBasicMaterial({ color: col, transparent: true, opacity: .5 }));
-        grp.add(wire);
+        var top = new T.Mesh(geo, mat); top.rotation.x = -Math.PI / 2; grp.add(top);
+
+        var bot = new T.Mesh(geo, new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .06, side: T.DoubleSide }));
+        bot.rotation.x = -Math.PI / 2; bot.position.y = -.26; grp.add(bot);
+
+        var pts = shape.getPoints(48).map(function (pt) { return new T.Vector3(pt.x, .01, pt.y); });
+        var border = new T.LineLoop(new T.BufferGeometry().setFromPoints(pts), new T.LineBasicMaterial({ color: col, transparent: true, opacity: .72 }));
+        grp.add(border);
 
         var c = document.createElement("canvas"); var x = c.getContext("2d");
-        var font = "700 22px 'JetBrains Mono',monospace"; x.font = font;
-        var tw = Math.max(240, Math.ceil(x.measureText(title).width) + 48);
+        var font = "700 24px 'JetBrains Mono',monospace"; x.font = font;
+        var tw = Math.max(260, Math.ceil(x.measureText(title).width) + 48);
         c.width = tw; c.height = 56;
-        x.fillStyle = col; x.textAlign = "center"; x.font = font; x.fillText(title, tw / 2, 36);
+        x.fillStyle = col; x.textAlign = "center"; x.font = font; x.fillText(title, tw / 2, 37);
         var tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
-        var lbl = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, opacity: .9, depthTest: false }));
-        lbl.scale.set(tw / 130, .42, 1); lbl.position.set(0, .38, -d / 2 - .32); lbl.renderOrder = 5;
+        var lbl = new T.Sprite(new T.SpriteMaterial({ map: tex, transparent: true, opacity: .95, depthTest: false }));
+        lbl.scale.set(tw / 110, .48, 1); lbl.position.set(0, .2, d / 2 + .62); lbl.renderOrder = 6;
         grp.add(lbl);
         return grp;
       }
 
-      var CLUSTERS = {
-        ai:  { pos: new T.Vector3(-4.2, .45, -1.8), w: 4.5, d: 3.6, col: "#3d8fe0", title: "OFFLINE AI & LLMs" },
-        ml:  { pos: new T.Vector3( 4.1, .75, -1.4), w: 5.2, d: 4.4, col: "#a78bfa", title: "ML & NLP" },
-        app: { pos: new T.Vector3( 0.0, -.35, 3.9), w: 4.8, d: 3.2, col: "#34d399", title: "FULL-STACK APPS" }
-      };
-      Object.keys(CLUSTERS).forEach(function (k) {
-        var cl = CLUSTERS[k];
-        var plate = makeClusterPlate(cl.w, cl.d, cl.col, cl.title);
-        plate.position.copy(cl.pos);
-        scene.add(plate);
+      var PLATFORMS = [
+        { pos: new T.Vector3(-7.4, .25, -.3), w: 6.4, d: 5.6, col: "#38bdf8", title: "ML & NLP", rotY: .14, rotZ: -.04 },
+        { pos: new T.Vector3( 0.0, .05,  .4), w: 6.2, d: 5.2, col: "#a855f7", title: "FULL-STACK APPS", rotY: 0, rotZ: 0 },
+        { pos: new T.Vector3( 7.4, .25, -.3), w: 5.6, d: 5.2, col: "#f59e0b", title: "OFFLINE AI & LLMs", rotY: -.14, rotZ: .04 }
+      ];
+      PLATFORMS.forEach(function (pl) {
+        var mesh = makePlatform(pl.w, pl.d, pl.col, pl.title, pl.rotY, pl.rotZ);
+        mesh.position.copy(pl.pos);
+        scene.add(mesh);
       });
 
-      var hubPos = new T.Vector3(0, 1.45, .2);
+      var hubPos = new T.Vector3(0, 1.05, .4);
       var coreGrp = new T.Group(); coreGrp.position.copy(hubPos); scene.add(coreGrp);
-      var crystal = new T.Mesh(new T.IcosahedronGeometry(.62, 1), new T.MeshStandardMaterial({ color: 0x93c5fd, emissive: 0x4f46e5, emissiveIntensity: .95, metalness: .3, roughness: .15, transparent: true, opacity: .94 }));
+      var crystal = new T.Mesh(new T.SphereGeometry(.72, 28, 22), new T.MeshStandardMaterial({ color: 0xc084fc, emissive: 0x9333ea, emissiveIntensity: 1.05, metalness: .25, roughness: .15 }));
       coreGrp.add(crystal);
-      var coreHalo = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex("#7c5cff"), transparent: true, opacity: .65, blending: T.AdditiveBlending, depthWrite: false }));
-      coreHalo.scale.set(4.4, 4.4, 1); coreGrp.add(coreHalo);
-      var ringA = new T.Mesh(new T.TorusGeometry(.98, .022, 12, 64), new T.MeshStandardMaterial({ color: 0x60a5fa, emissive: 0x3d8fe0, emissiveIntensity: .85, metalness: .85, roughness: .2 }));
-      ringA.rotation.x = Math.PI / 2.4; coreGrp.add(ringA);
-      var ringB = new T.Mesh(new T.TorusGeometry(1.22, .016, 12, 64), new T.MeshStandardMaterial({ color: 0xa78bfa, emissive: 0x7c5cff, emissiveIntensity: .75, metalness: .85, roughness: .2 }));
+      var coreHalo = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex("#a855f7"), transparent: true, opacity: .75, blending: T.AdditiveBlending, depthWrite: false }));
+      coreHalo.scale.set(4.8, 4.8, 1); coreGrp.add(coreHalo);
+      var ringA = new T.Mesh(new T.TorusGeometry(1.16, .026, 12, 64), new T.MeshStandardMaterial({ color: 0xd8b4fe, emissive: 0xa855f7, emissiveIntensity: .9 }));
+      ringA.rotation.x = Math.PI / 2.3; coreGrp.add(ringA);
+      var ringB = new T.Mesh(new T.TorusGeometry(1.42, .018, 12, 64), new T.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: .7 }));
       ringB.rotation.y = Math.PI / 3; ringB.rotation.x = Math.PI / 4; coreGrp.add(ringB);
-      var hubLbl = makeNodeLabel("Python · FastAPI Core", "#7c5cff"); hubLbl.position.set(0, 1.25, 0); hubLbl.scale.multiplyScalar(.82); coreGrp.add(hubLbl);
+      var hubLbl = makeNodeLabel("Python · FastAPI Core", "#a855f7", false);
+      hubLbl.position.set(0, 1.25, 0); coreGrp.add(hubLbl);
 
-      var NODE_POS = {
-        "fenwick":        new T.Vector3(-4.9, 1.05, -2.5),
-        "fridgecook":     new T.Vector3(-3.4,  .95, -1.0),
-        "vantage":        new T.Vector3( 3.1, 1.45, -2.5),
-        "scamshield":     new T.Vector3( 5.2, 1.35, -2.1),
-        "retentia":       new T.Vector3( 4.1, 1.25, -1.1),
-        "finsentinel":    new T.Vector3( 2.9, 1.25,  -.2),
-        "exam-predictor": new T.Vector3( 5.2, 1.25,   .0),
-        "stockwise":      new T.Vector3(-1.2,  .35,  3.7),
-        "glade":          new T.Vector3( 1.2,  .30,  4.1)
+      var NODE_SPEC = {
+        "scamshield":     { pos: new T.Vector3(-7.4, 1.20, -2.3), col: "#38bdf8", domain: "ML & NLP", size: .50 },
+        "exam-predictor": { pos: new T.Vector3(-5.1, 1.00, -1.3), col: "#38bdf8", domain: "ML & NLP", size: .38 },
+        "retentia":       { pos: new T.Vector3(-9.3,  .95,  -.6), col: "#38bdf8", domain: "ML & NLP", size: .40 },
+        "vantage":        { pos: new T.Vector3(-6.8, 1.00,   .2), col: "#38bdf8", domain: "ML & NLP", size: .40 },
+        "finsentinel":    { pos: new T.Vector3(-8.2,  .90,  1.6), col: "#38bdf8", domain: "ML & NLP", size: .38 },
+        "stockwise":      { pos: new T.Vector3( 1.9,  .95, -1.0), col: "#a855f7", domain: "FULL-STACK APPS", size: .44 },
+        "glade":          { pos: new T.Vector3(-1.9,  .85,  1.8), col: "#a855f7", domain: "FULL-STACK APPS", size: .38 },
+        "fridgecook":     { pos: new T.Vector3( 7.6, 1.05, -1.6), col: "#f59e0b", domain: "OFFLINE AI & LLMs", size: .44 },
+        "fenwick":        { pos: new T.Vector3( 7.1, 1.00,  1.2), col: "#f59e0b", domain: "OFFLINE AI & LLMs", size: .46 }
       };
 
-      var nodeMeshes = [], nodeGroups = [], nodeTubes = [], nodeLabels = [], pulses = [];
+      var projMap = {};
+      PROJECTS.forEach(function (p) { projMap[p.id] = p; });
+
+      var nodeMeshes = [], nodeGroups = [], nodeLabels = [], edges = [], pulses = [];
       PROJECTS.forEach(function (p, i) {
-        var pos = NODE_POS[p.id] || new T.Vector3(Math.cos(i) * 4, .8, Math.sin(i) * 4);
-        var g = new T.Group(); g.position.copy(pos); g.userData = { baseY: pos.y };
-        var col = new T.Color(p.col);
-        var m = new T.Mesh(new T.SphereGeometry(.38, 24, 18), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .65, metalness: .35, roughness: .18 }));
-        m.userData = { id: p.id, title: p.t, idx: i }; g.add(m);
-        var halo = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex(p.col), transparent: true, opacity: .52, blending: T.AdditiveBlending, depthWrite: false }));
-        halo.scale.set(2.3, 2.3, 1); g.add(halo);
-        var collar = new T.Mesh(new T.TorusGeometry(.58, .016, 10, 40), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .6 }));
-        collar.rotation.x = Math.PI / 2 + (i % 2 ? .24 : -.24); g.add(collar);
-        var lbl = makeNodeLabel(p.t, p.col); lbl.position.set(0, .92, 0); lbl.scale.multiplyScalar(.88); g.add(lbl); nodeLabels.push(lbl);
-
-        var mid = new T.Vector3().addVectors(hubPos, pos).multiplyScalar(.5); mid.y += .75;
-        var curve = new T.QuadraticBezierCurve3(hubPos.clone(), mid, pos.clone());
-        var tube = new T.Mesh(new T.TubeGeometry(curve, 28, .02, 8, false), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .38 }));
-        scene.add(tube); nodeTubes.push(tube);
-
-        var pulse = new T.Mesh(new T.SphereGeometry(.07, 10, 10), new T.MeshBasicMaterial({ color: 0xffffff }));
-        scene.add(pulse); pulses.push({ mesh: pulse, curve: curve, t: i / PROJECTS.length, speed: .24 + (i % 4) * .04 });
-
+        var sp = NODE_SPEC[p.id];
+        if (!sp) return;
+        var g = new T.Group(); g.position.copy(sp.pos); g.userData = { baseY: sp.pos.y };
+        var col = new T.Color(sp.col);
+        var m = new T.Mesh(new T.SphereGeometry(sp.size, 24, 18), new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: .75, metalness: .3, roughness: .16 }));
+        m.userData = { id: p.id, title: p.t, domain: sp.domain, col: sp.col }; g.add(m);
+        var halo = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex(sp.col), transparent: true, opacity: .62, blending: T.AdditiveBlending, depthWrite: false }));
+        halo.scale.set(sp.size * 5.8, sp.size * 5.8, 1); g.add(halo);
+        var lbl = makeNodeLabel(p.t, sp.col, false);
+        lbl.position.set(0, sp.size + .52, 0); g.add(lbl); nodeLabels.push(lbl);
         scene.add(g); nodeGroups.push(g); nodeMeshes.push(m);
       });
 
-      [
-        ["fenwick", "fridgecook", "#3d8fe0"],
-        ["vantage", "scamshield", "#a78bfa"],
-        ["vantage", "retentia", "#a78bfa"],
-        ["scamshield", "retentia", "#a78bfa"],
-        ["retentia", "finsentinel", "#a78bfa"],
-        ["retentia", "exam-predictor", "#a78bfa"],
-        ["stockwise", "glade", "#34d399"]
-      ].forEach(function (pair) {
-        var a = NODE_POS[pair[0]], b = NODE_POS[pair[1]];
+      function addEdge(fromId, toId, col, lift, pillText) {
+        var a = fromId === "core" ? hubPos : (NODE_SPEC[fromId] && NODE_SPEC[fromId].pos);
+        var b = toId === "core" ? hubPos : (NODE_SPEC[toId] && NODE_SPEC[toId].pos);
         if (!a || !b) return;
-        var geo = new T.BufferGeometry().setFromPoints([a, b]);
-        scene.add(new T.Line(geo, new T.LineBasicMaterial({ color: pair[2], transparent: true, opacity: .45 })));
-      });
+        var mid = new T.Vector3().addVectors(a, b).multiplyScalar(.5);
+        mid.y += (lift != null ? lift : .65);
+        var curve = new T.QuadraticBezierCurve3(a.clone(), mid, b.clone());
+        var mat = new T.MeshBasicMaterial({ color: col, transparent: true, opacity: .36 });
+        var tube = new T.Mesh(new T.TubeGeometry(curve, 26, .022, 8, false), mat);
+        scene.add(tube);
+        edges.push({ tube: tube, from: fromId, to: toId });
 
-      var pCount = 160, pGeo = new T.BufferGeometry(), pPos = new Float32Array(pCount * 3);
-      for (var k = 0; k < pCount; k++) { pPos[k * 3] = (Math.random() - .5) * 24; pPos[k * 3 + 1] = -1 + Math.random() * 10; pPos[k * 3 + 2] = (Math.random() - .5) * 24 }
+        var pulse = new T.Mesh(new T.SphereGeometry(.075, 10, 10), new T.MeshBasicMaterial({ color: 0xffffff }));
+        scene.add(pulse);
+        pulses.push({ mesh: pulse, curve: curve, t: Math.random(), speed: .22 + Math.random() * .12 });
+
+        if (pillText) {
+          var pt = curve.getPoint(.48);
+          var pill = makeNodeLabel(pillText, col, true);
+          pill.position.set(pt.x, pt.y + .34, pt.z);
+          scene.add(pill);
+        }
+      }
+
+      // Intra-platform edges
+      addEdge("scamshield", "retentia", "#38bdf8", .35);
+      addEdge("scamshield", "vantage", "#38bdf8", .35);
+      addEdge("scamshield", "exam-predictor", "#38bdf8", .35);
+      addEdge("scamshield", "finsentinel", "#38bdf8", .35);
+      addEdge("vantage", "exam-predictor", "#38bdf8", .25);
+      addEdge("core", "stockwise", "#a855f7", .45);
+      addEdge("core", "glade", "#a855f7", .45, "React");
+      addEdge("fridgecook", "fenwick", "#f59e0b", .35);
+
+      // Inter-platform edges with floating stack pills
+      addEdge("exam-predictor", "core", "#38bdf8", .85, "FastAPI");
+      addEdge("vantage", "core", "#38bdf8", .75, "Python");
+      addEdge("finsentinel", "core", "#38bdf8", .65, "PyTorch");
+      addEdge("core", "fridgecook", "#f59e0b", .85, "Ollama");
+      addEdge("core", "fenwick", "#f59e0b", .70, "Docker");
+
+      var pCount = 220, pGeo = new T.BufferGeometry(), pPos = new Float32Array(pCount * 3);
+      for (var k = 0; k < pCount; k++) { pPos[k * 3] = (Math.random() - .5) * 34; pPos[k * 3 + 1] = -1.5 + Math.random() * 12; pPos[k * 3 + 2] = (Math.random() - .5) * 28 }
       pGeo.setAttribute("position", new T.BufferAttribute(pPos, 3));
-      var stars = new T.Points(pGeo, new T.PointsMaterial({ color: 0x9ac2ff, size: .075, transparent: true, opacity: .55 }));
+      var stars = new T.Points(pGeo, new T.PointsMaterial({ color: 0x93c5fd, size: .08, transparent: true, opacity: .55 }));
       scene.add(stars);
+
+      function showNodeCard(id, domain, col) {
+        var p = projMap[id];
+        if (!p || !stageCard) return;
+        stageCard.innerHTML =
+          "<button type=\"button\" class=\"stage-card-close\" aria-label=\"Close preview\">×</button>" +
+          "<div class=\"stage-card-head\">" +
+          "<div><div class=\"stage-card-title\">" + esc(p.t) + "</div><div class=\"stage-card-badge\" style=\"color:" + esc(col) + "\">" + esc(domain) + " • Active Node</div></div>" +
+          (p.img ? "<img class=\"stage-card-thumb\" src=\"" + esc(p.img) + "\" alt=\"" + esc(p.t) + "\" onerror=\"this.style.display='none'\">" : "") +
+          "</div>" +
+          "<p class=\"stage-card-desc\">" + esc(p.d) + "</p>" +
+          "<div class=\"stage-card-tags\">" + p.c.slice(0, 4).map(function (x) { return "<span>" + esc(x) + "</span>" }).join("") + "</div>" +
+          "<button type=\"button\" class=\"stage-card-cta\" data-jump=\"" + esc(p.id) + "\">View Project →</button>";
+        stageCard.classList.add("open");
+      }
+
+      if (stageCard) {
+        stageCard.addEventListener("click", function (e) {
+          if (e.target.closest(".stage-card-close")) {
+            pinnedId = null; stageCard.classList.remove("open"); return;
+          }
+          var cta = e.target.closest("[data-jump]");
+          if (cta) {
+            var el = document.getElementById("proj-" + cta.getAttribute("data-jump"));
+            if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("highlight"); setTimeout(function () { el.classList.remove("highlight") }, 1800) }
+          }
+        });
+      }
 
       var orbitBtn = document.getElementById("orbitBtn");
       orbitBtn.onclick = function () {
         ctl.autoRotate = !ctl.autoRotate;
-        orbitBtn.textContent = ctl.autoRotate ? "Pause" : "Rotate";
+        orbitBtn.textContent = ctl.autoRotate ? "Pause" : "Resume";
       };
 
-      var ray = new T.Raycaster(), mv = new T.Vector2(), hov = null, cardHovId = null, down = null;
+      var resetViewBtn = document.getElementById("resetViewBtn");
+      if (resetViewBtn) {
+        resetViewBtn.onclick = function () {
+          cam.position.copy(HOME_CAM);
+          ctl.target.copy(HOME_TGT);
+          if (typeof ctl.reset === "function") { try { ctl.update(); } catch (e) {} }
+        };
+      }
+
+      var ray = new T.Raycaster(), mv = new T.Vector2(), hov = null, pinnedId = null, cardHovId = null, down = null, pointerNorm = { x: 0, y: 0 };
       gridEl.addEventListener("pointerover", function (e) {
         var c = e.target.closest(".proj");
         cardHovId = c ? c.id.replace("proj-", "") : null;
@@ -1781,33 +1985,51 @@
       }
       canvas.addEventListener("pointerdown", function (e) { down = { x: e.clientX, y: e.clientY } });
       canvas.addEventListener("pointermove", function (e) {
+        var r = canvas.getBoundingClientRect();
+        pointerNorm.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+        pointerNorm.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+        var prev = hov;
         hov = pick(e); canvas.style.cursor = hov ? "pointer" : "grab";
-        hoverLabel.textContent = hov ? ("Jump → " + hov.userData.title) : "Click a node to jump";
+        if (hoverLabel) hoverLabel.textContent = hov ? ("Inspecting: " + hov.userData.title) : "Click node · Drag to rotate";
+        if (hov && hov !== prev && !pinnedId) {
+          showNodeCard(hov.userData.id, hov.userData.domain, hov.userData.col);
+        } else if (!hov && prev && !pinnedId && stageCard) {
+          stageCard.classList.remove("open");
+        }
       });
       canvas.addEventListener("pointerup", function (e) {
         if (!down) return; var d = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null; if (d > 6) return;
-        var hit = pick(e); if (!hit) return;
-        var el = document.getElementById("proj-" + hit.userData.id);
-        if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("highlight"); setTimeout(function () { el.classList.remove("highlight") }, 1800) }
+        var hit = pick(e);
+        if (!hit) { pinnedId = null; if (stageCard) stageCard.classList.remove("open"); return; }
+        pinnedId = hit.userData.id;
+        showNodeCard(hit.userData.id, hit.userData.domain, hit.userData.col);
       });
 
       var last = 0;
       function frame(ts) {
         var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; var t = ts * .001;
+        if (!down && !hov) {
+          ctl.target.x += (pointerNorm.x * .35 - ctl.target.x) * Math.min(1, 3 * dt);
+          ctl.target.y += ((.15 - pointerNorm.y * .22) - ctl.target.y) * Math.min(1, 3 * dt);
+        }
         ctl.update();
-        crystal.rotation.y = t * .42; crystal.rotation.x = Math.sin(t * .55) * .2;
+        crystal.rotation.y = t * .42;
         ringA.rotation.z = t * .48; ringB.rotation.z = -t * .34;
-        coreL.intensity = 2.2 + Math.sin(t * 2.2) * .32;
+        coreL.intensity = 2.2 + Math.sin(t * 2.2) * .35;
+        var activeId = (hov && hov.userData.id) || pinnedId || cardHovId;
         nodeGroups.forEach(function (g, idx) {
-          var m = nodeMeshes[idx], isHov = (hov === m || cardHovId === m.userData.id);
-          g.position.y = g.userData.baseY + Math.sin(t * 1.35 + idx * .95) * .12;
-          var sc = isHov ? 1.28 : 1; m.scale.lerp(new T.Vector3(sc, sc, sc), Math.min(1, 10 * dt));
-          m.material.emissiveIntensity = isHov ? 1.0 : .62;
-          nodeTubes[idx].material.opacity = isHov ? .92 : .34;
-          nodeLabels[idx].material.opacity = (!hov || isHov) ? .94 : .38;
+          var m = nodeMeshes[idx], isHov = (activeId === m.userData.id);
+          g.position.y = g.userData.baseY + Math.sin(t * 1.3 + idx * .9) * .10;
+          var sc = isHov ? 1.3 : 1; m.scale.lerp(new T.Vector3(sc, sc, sc), Math.min(1, 10 * dt));
+          m.material.emissiveIntensity = isHov ? 1.25 : .75;
+          nodeLabels[idx].material.opacity = (!activeId || isHov) ? .96 : .42;
+        });
+        edges.forEach(function (ed) {
+          var hitEdge = activeId && (ed.from === activeId || ed.to === activeId);
+          ed.tube.material.opacity = hitEdge ? .92 : (activeId ? .18 : .36);
         });
         pulses.forEach(function (pl) { pl.t = (pl.t + dt * pl.speed) % 1; pl.curve.getPointAt(pl.t, pl.mesh.position) });
-        stars.rotation.y = t * .02; ren.render(scene, cam); requestAnimationFrame(frame);
+        stars.rotation.y = t * .018; ren.render(scene, cam); requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     })();
