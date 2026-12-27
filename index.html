@@ -1575,7 +1575,7 @@
       ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.2;
 
       var scene = new T.Scene(), cam = new T.PerspectiveCamera(40, 1, .1, 120);
-      cam.position.set(0, 6.6, 14.2);
+      cam.position.set(0, 7.1, 15.6);
       var ctl = new T.OrbitControls(cam, canvas);
       ctl.enableDamping = true; ctl.dampingFactor = .06; ctl.enablePan = false; ctl.enableZoom = false;
       ctl.autoRotate = true; ctl.autoRotateSpeed = .65; ctl.target.set(0, .4, 0);
@@ -1667,7 +1667,7 @@
       ringB.position.y = 1.5; ringB.rotation.y = Math.PI / 3; ringB.rotation.x = Math.PI / 4; coreGrp.add(ringB);
 
       var ORBIT_PROJECTS = PROJECTS;
-      var nodeMeshes = [], nodeGroups = [], nodeTubes = [], nodeLabels = [], pulses = [], radius = 5.35;
+      var nodeMeshes = [], nodeGroups = [], nodeTubes = [], nodeLabels = [], pulses = [], radius = 6.0;
       function geoFor(i) {
         return [
           new T.TorusKnotGeometry(.4, .12, 68, 14),
@@ -1677,8 +1677,9 @@
           new T.SphereGeometry(.52, 24, 18),
           new T.BoxGeometry(.76, .76, .76),
           new T.ConeGeometry(.54, .95, 6),
-          new T.TorusGeometry(.44, .16, 14, 32)
-        ][i % 8];
+          new T.TorusGeometry(.44, .16, 14, 32),
+          new T.TetrahedronGeometry(.62, 0)
+        ][i % 9];
       }
       ORBIT_PROJECTS.forEach(function (p, i) {
         var ang = (i / ORBIT_PROJECTS.length) * Math.PI * 2;
