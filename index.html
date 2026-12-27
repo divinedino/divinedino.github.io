@@ -2101,7 +2101,7 @@
         ctl.update();
         if (autoCycle && !stageHover && !down) {
           autoTimer += dt;
-          if (autoTimer > 3.0) setActive(activeIdx + 1);
+          if (autoTimer > 5.0) setActive(activeIdx + 1);
         }
         var kLerp = Math.min(1, 6.5 * dt);
         var prevIdx = (activeIdx - 1 + N) % N;
