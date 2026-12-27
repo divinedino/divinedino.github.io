@@ -1739,7 +1739,7 @@
       ctl.minAzimuthAngle = -Math.PI * 40 / 180; ctl.maxAzimuthAngle = Math.PI * 40 / 180;
       ctl.target.copy(HOME_TGT);
 
-      function resizeStage() { var w = stage.clientWidth || 480, h = stage.clientHeight || 460; ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
+      function resizeStage() { var w = stage.clientWidth || 480, h = stage.clientHeight || 460; ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2.5)); ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix() }
       resizeStage(); addEventListener("resize", resizeStage);
 
       scene.add(new T.HemisphereLight(0x93c5fd, 0x050711, .95));
@@ -1768,9 +1768,11 @@
       anchorCore.position.copy(anchorPos); scene.add(anchorCore);
 
       function makeMonolithTexture(p, accent) {
-        var c = document.createElement("canvas"); c.width = 512; c.height = 720;
+        var c = document.createElement("canvas"); c.width = 1024; c.height = 1440;
         var x = c.getContext("2d");
+        x.setTransform(2, 0, 0, 2, 0, 0);
         var tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+        tex.anisotropy = Math.min(8, ren.capabilities.getMaxAnisotropy ? ren.capabilities.getMaxAnisotropy() : 4);
 
         function draw(imgEl) {
           x.clearRect(0, 0, 512, 720);
