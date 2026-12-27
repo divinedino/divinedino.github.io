@@ -1772,6 +1772,9 @@
         var x = c.getContext("2d");
         x.setTransform(2, 0, 0, 2, 0, 0);
         var tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding;
+        tex.generateMipmaps = false;
+        tex.minFilter = T.LinearFilter;
+        tex.magFilter = T.LinearFilter;
         tex.anisotropy = Math.min(8, ren.capabilities.getMaxAnisotropy ? ren.capabilities.getMaxAnisotropy() : 4);
 
         function draw(imgEl) {
@@ -1785,15 +1788,15 @@
           x.strokeStyle = accent; x.lineWidth = 3;
           x.beginPath(); x.roundRect(8, 8, 496, 704, 28); x.stroke();
 
-          x.fillStyle = "#f8fafc"; x.font = "700 30px 'Space Grotesk',sans-serif";
+          x.fillStyle = "#f8fafc"; x.font = "700 32px 'Space Grotesk',sans-serif";
           x.fillText(p.t.toUpperCase(), 34, 62);
-          x.fillStyle = "#94a3b8"; x.font = "500 17px 'DM Sans',sans-serif";
+          x.fillStyle = "#cbd5e1"; x.font = "500 18.5px 'DM Sans',sans-serif";
           x.fillText(p.sub, 34, 92);
 
           x.fillStyle = "rgba(255,255,255,.07)"; x.strokeStyle = accent; x.lineWidth = 1.5;
-          x.beginPath(); x.roundRect(34, 112, 240, 32, 16); x.fill(); x.stroke();
-          x.fillStyle = "#e2e8f0"; x.font = "600 13px 'JetBrains Mono',monospace";
-          x.fillText(p.tag, 50, 133);
+          x.beginPath(); x.roundRect(34, 112, 256, 34, 17); x.fill(); x.stroke();
+          x.fillStyle = "#f1f5f9"; x.font = "600 14.5px 'JetBrains Mono',monospace";
+          x.fillText(p.tag, 50, 134);
 
           x.save();
           x.beginPath(); x.roundRect(34, 168, 444, 278, 16); x.clip();
