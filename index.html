@@ -1705,8 +1705,8 @@
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
       ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 1.2;
 
-      var HOME_CAM = new T.Vector3(0, 1.35, 8.2);
-      var HOME_TGT = new T.Vector3(0, -.38, 0);
+      var HOME_CAM = new T.Vector3(0, 1.35, 8.6);
+      var HOME_TGT = new T.Vector3(0, -.22, 0);
       var scene = new T.Scene(), cam = new T.PerspectiveCamera(44, 1, .1, 100);
       cam.position.copy(HOME_CAM);
 
@@ -1953,9 +1953,9 @@
       }
 
       var SLOTS = [
-        { pos: new T.Vector3(-2.35, .82, -.55), rotY: .30, scale: .88 },
-        { pos: new T.Vector3( 0.00, 1.05,  .55), rotY: .00, scale: 1.02 },
-        { pos: new T.Vector3( 2.35, .82, -.55), rotY: -.30, scale: .88 }
+        { pos: new T.Vector3(-2.35, .45, -.55), rotY: .30, scale: .86 },
+        { pos: new T.Vector3( 0.00, .65,  .55), rotY: .00, scale: .98 },
+        { pos: new T.Vector3( 2.35, .45, -.55), rotY: -.30, scale: .86 }
       ];
       var HIDDEN_POS = new T.Vector3(0, -.2, -3.5);
 
