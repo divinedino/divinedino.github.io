@@ -1453,11 +1453,10 @@
       function renderProjects(filter) {
         var list = filter === "all" ? PROJECTS : PROJECTS.filter(function (p) { return p.cat.indexOf(filter) >= 0 });
         gridEl.innerHTML = list.map(function (p, i) {
-          var idx = PROJECTS.indexOf(p) + 1;
           var delay = (i % 2) * 90;
           return "<article class=\"proj reveal" + (p.wide && filter === "all" ? " wide" : "") + "\" id=\"proj-" + esc(p.id) + "\" style=\"--c:" + p.col + ";--d:" + delay + "ms\">" +
             "<div>" +
-            "<div class=\"proj-top\"><span class=\"proj-tag\">" + esc(p.tag) + "</span><span class=\"proj-num\">" + pad2(idx) + "</span></div>" +
+            "<div class=\"proj-top\"><span class=\"proj-tag\">" + esc(p.tag) + "</span></div>" +
             "<h3>" + esc(p.t) + "</h3>" +
             "<div class=\"sub\">" + esc(p.sub) + "</div>" +
             "<p class=\"desc\">" + esc(p.d) + "</p>" +
