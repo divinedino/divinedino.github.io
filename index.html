@@ -1359,6 +1359,20 @@
           repo: "https://github.com/divinedino/retentia", live: ""
         },
         {
+          id: "stockwise", cat: ["app"], col: "#2f7d5b",
+          tag: "Full-Stack SaaS · Live", t: "StockWise", sub: "Inventory, Sales & Demand Forecasting App",
+          d: "Full-stack inventory and sales management web app for small retail stores, featuring live stock tracking, multi-item checkout, reports, and transparent demand forecasting.",
+          h: [
+            "Real-time inventory, categories, low-stock alerts, and CSV import/export",
+            "Fast sale recording with automatic stock updates, revenue reports, and printable summaries",
+            "Smoothed demand forecasting with configurable lead time, safety stock, and confidence levels",
+            "Multi-user store workspace with role-based access, light/dark mode, and PostgreSQL persistence"
+          ],
+          c: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Jinja2", "NumPy", "Plotly", "JavaScript"],
+          img: "",
+          repo: "", live: "https://stockwise-a5l3.onrender.com/"
+        },
+        {
           id: "finsentinel", cat: ["ml"], col: "#34d399",
           tag: "FinBERT Pipeline", t: "FinSentinel", sub: "Financial News Sentiment Analyzer",
           d: "End-to-end ML pipeline that fetches live financial news for 6 major stocks, scores sentiment using FinBERT, and visualizes market trends in Streamlit.",
@@ -1454,7 +1468,7 @@
             "<div>" +
             (p.img ? "<div class=\"proj-shot\" data-shot=\"" + esc(p.img) + "\" data-alt=\"" + esc(p.t) + " preview\"><img loading=\"lazy\" src=\"" + esc(p.img) + "\" alt=\"" + esc(p.t) + " screenshot\" style=\"" + (p.contain ? "object-fit:contain;object-position:center;" : "") + "\" onerror=\"this.parentElement.style.display='none'\"><span>Click to expand ⤢</span></div>" : "") +
             "<div class=\"proj-foot\">" +
-            "<a class=\"btn sm primary\" href=\"" + esc(p.repo) + "\" target=\"_blank\" rel=\"noopener\">View Repo ↗</a>" +
+            (p.repo ? "<a class=\"btn sm primary\" href=\"" + esc(p.repo) + "\" target=\"_blank\" rel=\"noopener\">View Repo ↗</a>" : "") +
             (p.live ? "<a class=\"btn sm live\" href=\"" + esc(p.live) + "\" target=\"_blank\" rel=\"noopener\">● Live Demo ↗</a>" : "") +
             "</div>" +
             "</div>" +
