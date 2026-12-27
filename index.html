@@ -1244,6 +1244,7 @@
         <div class="stage-label">
           <div class="stage-nav" id="stageNav">
             <button type="button" data-step="-1" aria-label="Previous project">‹ Prev</button>
+            <button type="button" id="stageAutoBtn" aria-label="Pause or play auto-slide" style="color:#7cc4ff">Pause</button>
             <button type="button" data-step="1" aria-label="Next project">Next ›</button>
           </div>
         </div>
@@ -1788,10 +1789,17 @@
           x.strokeStyle = accent; x.lineWidth = 3;
           x.beginPath(); x.roundRect(8, 8, 496, 704, 28); x.stroke();
 
-          x.fillStyle = "#f8fafc"; x.font = "700 32px 'Space Grotesk',sans-serif";
-          x.fillText(p.t.toUpperCase(), 34, 62);
+          var titleTxt = p.t.toUpperCase();
+          var titleSize = 32;
+          x.font = "700 " + titleSize + "px 'Space Grotesk',sans-serif";
+          while (x.measureText(titleTxt).width > 440 && titleSize > 18) {
+            titleSize -= 2;
+            x.font = "700 " + titleSize + "px 'Space Grotesk',sans-serif";
+          }
+          x.fillStyle = "#f8fafc";
+          x.fillText(titleTxt, 34, 62, 444);
           x.fillStyle = "#cbd5e1"; x.font = "500 18.5px 'DM Sans',sans-serif";
-          x.fillText(p.sub, 34, 92);
+          x.fillText(p.sub, 34, 92, 444);
 
           x.fillStyle = "rgba(255,255,255,.07)"; x.strokeStyle = accent; x.lineWidth = 1.5;
           x.beginPath(); x.roundRect(34, 112, 256, 34, 17); x.fill(); x.stroke();
@@ -2057,7 +2065,7 @@
       if (stageAutoBtn) {
         stageAutoBtn.onclick = function () {
           autoCycle = !autoCycle;
-          stageAutoBtn.textContent = autoCycle ? "❚❚" : "▶";
+          stageAutoBtn.textContent = autoCycle ? "Pause" : "Play";
         };
       }
 
@@ -2093,7 +2101,7 @@
         ctl.update();
         if (autoCycle && !stageHover && !down) {
           autoTimer += dt;
-          if (autoTimer > 5.5) setActive(activeIdx + 1);
+          if (autoTimer > 3.0) setActive(activeIdx + 1);
         }
         var kLerp = Math.min(1, 6.5 * dt);
         var prevIdx = (activeIdx - 1 + N) % N;
