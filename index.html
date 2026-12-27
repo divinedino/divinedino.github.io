@@ -1248,10 +1248,9 @@
         <div class="stage-label">
           <div class="stage-nav" id="stageNav">
             <button type="button" data-step="-1" aria-label="Previous project">‹ Prev</button>
-            <button type="button" data-idx="0">01</button>
-            <button type="button" data-idx="1" class="on">02</button>
-            <button type="button" data-idx="2">03</button>
+            <span id="stageCount" style="padding:0 6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#e2e8f0">01 / 09</span>
             <button type="button" data-step="1" aria-label="Next project">Next ›</button>
+            <button type="button" id="stageAutoBtn" aria-label="Toggle auto-cycle" style="color:#7cc4ff">❚❚</button>
           </div>
         </div>
       </div>
@@ -1701,10 +1700,12 @@
         }
       });
 
-      /* ===== Embedded 3D Glass Monoliths Showcase ===== */
+      /* ===== Embedded 3D Glass Monoliths Showcase (All 9 Projects, 3-Slot Carousel) ===== */
       var canvas = document.getElementById("hero-canvas"), stage = canvas.parentElement;
       var stageCard = document.getElementById("stageCard");
       var stageNav = document.getElementById("stageNav");
+      var stageCount = document.getElementById("stageCount");
+      var stageAutoBtn = document.getElementById("stageAutoBtn");
       var T = THREE, ren;
       try { ren = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" }) } catch (e) { return }
       ren.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -1718,7 +1719,7 @@
       var ctl = (typeof T.OrbitControls === "function")
         ? new T.OrbitControls(cam, canvas)
         : (function () {
-            var az = 0, pol = 1.42, dragging = false, lx = 0, ly = 0;
+            var az = 0, pol = 1.44, dragging = false, lx = 0, ly = 0;
             canvas.addEventListener("pointerdown", function (e) { dragging = true; lx = e.clientX; ly = e.clientY; });
             addEventListener("pointermove", function (e) {
               if (!dragging) return;
@@ -1730,7 +1731,7 @@
             return {
               target: HOME_TGT.clone(),
               update: function () {
-                var r = 6.98;
+                var r = 7.66;
                 cam.position.x = r * Math.sin(pol) * Math.sin(az);
                 cam.position.y = r * Math.cos(pol);
                 cam.position.z = r * Math.sin(pol) * Math.cos(az);
@@ -1772,14 +1773,6 @@
       var anchorCore = new T.Mesh(new T.SphereGeometry(.09, 16, 12), new T.MeshBasicMaterial({ color: 0xe0f2fe }));
       anchorCore.position.copy(anchorPos); scene.add(anchorCore);
 
-      var projMap = {};
-      PROJECTS.forEach(function (p) { projMap[p.id] = p; });
-      var FEATURED = [
-        { id: "stockwise", col: "#34d399", badge: "Full-Stack SaaS · Live" },
-        { id: "fenwick",   col: "#7c5cff", badge: "Offline AI · Flagship" },
-        { id: "retentia",  col: "#f59e0b", badge: "XGBoost + SHAP" }
-      ];
-
       function makeMonolithTexture(p, accent) {
         var c = document.createElement("canvas"); c.width = 512; c.height = 720;
         var x = c.getContext("2d");
@@ -1796,9 +1789,9 @@
           x.strokeStyle = accent; x.lineWidth = 3;
           x.beginPath(); x.roundRect(8, 8, 496, 704, 28); x.stroke();
 
-          x.fillStyle = "#f8fafc"; x.font = "700 32px 'Space Grotesk',sans-serif";
+          x.fillStyle = "#f8fafc"; x.font = "700 30px 'Space Grotesk',sans-serif";
           x.fillText(p.t.toUpperCase(), 34, 62);
-          x.fillStyle = "#94a3b8"; x.font = "500 18px 'DM Sans',sans-serif";
+          x.fillStyle = "#94a3b8"; x.font = "500 17px 'DM Sans',sans-serif";
           x.fillText(p.sub, 34, 92);
 
           x.fillStyle = "rgba(255,255,255,.07)"; x.strokeStyle = accent; x.lineWidth = 1.5;
@@ -1871,15 +1864,17 @@
         { pos: new T.Vector3( 0.00, .48,  .55), rotY: .00, scale: 1.05 },
         { pos: new T.Vector3( 2.35, .25, -.55), rotY: -.30, scale: .90 }
       ];
+      var HIDDEN_POS = new T.Vector3(0, -.2, -3.5);
 
-      var monoliths = [], hitTargets = [], beams = [], pulses = [];
-      FEATURED.forEach(function (f, i) {
-        var p = projMap[f.id]; if (!p) return;
+      var monoliths = [], hitTargets = [];
+      PROJECTS.forEach(function (p, i) {
         var grp = new T.Group();
+        grp.position.copy(HIDDEN_POS);
+        grp.scale.set(.001, .001, .001);
         var slab = new T.Mesh(
           new T.BoxGeometry(1.92, 2.70, .12),
           new T.MeshPhysicalMaterial({
-            color: new T.Color(f.col), emissive: new T.Color(f.col), emissiveIntensity: .12,
+            color: new T.Color(p.col), emissive: new T.Color(p.col), emissiveIntensity: .12,
             transparent: true, opacity: .24, roughness: .15, metalness: .1, clearcoat: 1.0
           })
         );
@@ -1887,32 +1882,35 @@
         grp.add(slab); hitTargets.push(slab);
 
         var rimPts = makeRoundedRectShape(1.94, 2.72, .11).getPoints(48).map(function (pt) { return new T.Vector3(pt.x, pt.y, .065); });
-        var rim = new T.LineLoop(new T.BufferGeometry().setFromPoints(rimPts), new T.LineBasicMaterial({ color: f.col, transparent: true, opacity: .85 }));
+        var rim = new T.LineLoop(new T.BufferGeometry().setFromPoints(rimPts), new T.LineBasicMaterial({ color: p.col, transparent: true, opacity: .85 }));
         grp.add(rim);
 
         var face = new T.Mesh(
           new T.PlaneGeometry(1.86, 2.62),
-          new T.MeshBasicMaterial({ map: makeMonolithTexture(p, f.col), transparent: true, opacity: .96 })
+          new T.MeshBasicMaterial({ map: makeMonolithTexture(p, p.col), transparent: true, opacity: .96 })
         );
         face.position.z = .066;
         grp.add(face);
 
-        var glow = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex(f.col), transparent: true, opacity: .45, blending: T.AdditiveBlending, depthWrite: false }));
+        var glow = new T.Sprite(new T.SpriteMaterial({ map: makeGlowTex(p.col), transparent: true, opacity: .45, blending: T.AdditiveBlending, depthWrite: false }));
         glow.scale.set(3.4, 4.0, 1); glow.position.z = -.2; grp.add(glow);
 
         scene.add(grp);
-        monoliths.push({ grp: grp, slab: slab, rim: rim, glow: glow, item: f, proj: p });
+        monoliths.push({ grp: grp, slab: slab, rim: rim, glow: glow, proj: p });
+      });
 
+      // 3 dynamic ground beams (Left, Center, Right slots)
+      var beams = [], pulses = [];
+      for (var bi = 0; bi < 3; bi++) {
         var curve = new T.QuadraticBezierCurve3(anchorPos.clone(), new T.Vector3(0, -1.6, .35), new T.Vector3(0, -1.35, 0));
-        var beamMat = new T.MeshBasicMaterial({ color: f.col, transparent: true, opacity: .45 });
-        var beam = new T.Mesh(new T.TubeGeometry(curve, 24, .016, 8, false), beamMat);
+        var beam = new T.Mesh(new T.TubeGeometry(curve, 20, .016, 6, false), new T.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: .45 }));
         scene.add(beam);
-        beams.push({ mesh: beam, curve: curve, col: f.col });
+        beams.push({ mesh: beam, curve: curve });
 
         var pulse = new T.Mesh(new T.SphereGeometry(.045, 10, 10), new T.MeshBasicMaterial({ color: 0xffffff }));
         scene.add(pulse);
-        pulses.push({ mesh: pulse, curve: curve, t: i / 3, speed: .38 });
-      });
+        pulses.push({ mesh: pulse, curve: curve, t: bi / 3, speed: .38 });
+      }
 
       var pCount = 160, pGeo = new T.BufferGeometry(), pPos = new Float32Array(pCount * 3);
       for (var k = 0; k < pCount; k++) { pPos[k * 3] = (Math.random() - .5) * 18; pPos[k * 3 + 1] = -1.4 + Math.random() * 6.5; pPos[k * 3 + 2] = (Math.random() - .5) * 14 }
@@ -1920,13 +1918,13 @@
       var stars = new T.Points(pGeo, new T.PointsMaterial({ color: 0x93c5fd, size: .045, transparent: true, opacity: .55 }));
       scene.add(stars);
 
-      var activeIdx = 1;
+      var N = monoliths.length, activeIdx = 0, autoCycle = true, autoTimer = 0;
       function updateInspector(idx) {
         var m = monoliths[idx]; if (!m || !stageCard) return;
-        var p = m.proj, f = m.item;
-        stageCard.style.borderColor = f.col + "66";
+        var p = m.proj;
+        stageCard.style.borderColor = p.col + "66";
         stageCard.innerHTML =
-          "<div class=\"stage-card-head\"><span class=\"stage-card-badge\" style=\"color:" + esc(f.col) + "\">PROJECT 0" + (idx + 1) + " / 0" + monoliths.length + " • " + esc(f.badge) + "</span></div>" +
+          "<div class=\"stage-card-head\"><span class=\"stage-card-badge\" style=\"color:" + esc(p.col) + "\">PROJECT " + pad2(idx + 1) + " / " + pad2(N) + " • " + esc(p.tag) + "</span></div>" +
           "<div class=\"stage-card-title\">" + esc(p.t) + "</div>" +
           "<p class=\"stage-card-desc\">" + esc(p.d) + "</p>" +
           "<div class=\"stage-card-tags\">" + p.c.slice(0, 4).map(function (x) { return "<span>" + esc(x) + "</span>" }).join("") + "</div>" +
@@ -1935,18 +1933,15 @@
           (p.live ? "<a class=\"stage-card-cta sec\" href=\"" + esc(p.live) + "\" target=\"_blank\" rel=\"noopener\">Live ↗</a>" : (p.repo ? "<a class=\"stage-card-cta sec\" href=\"" + esc(p.repo) + "\" target=\"_blank\" rel=\"noopener\">Repo ↗</a>" : "")) +
           "</div>";
 
-        if (stageNav) {
-          Array.prototype.forEach.call(stageNav.querySelectorAll("[data-idx]"), function (b) {
-            b.classList.toggle("on", Number(b.getAttribute("data-idx")) === idx);
-          });
-        }
+        if (stageCount) stageCount.textContent = pad2(idx + 1) + " / " + pad2(N);
       }
 
       function setActive(idx) {
-        activeIdx = ((idx % monoliths.length) + monoliths.length) % monoliths.length;
+        activeIdx = ((idx % N) + N) % N;
+        autoTimer = 0;
         updateInspector(activeIdx);
       }
-      setActive(1);
+      setActive(0);
 
       if (stageCard) {
         stageCard.addEventListener("click", function (e) {
@@ -1961,12 +1956,26 @@
       if (stageNav) {
         stageNav.addEventListener("click", function (e) {
           var b = e.target.closest("button"); if (!b) return;
-          if (b.hasAttribute("data-idx")) setActive(Number(b.getAttribute("data-idx")));
-          else if (b.hasAttribute("data-step")) setActive(activeIdx + Number(b.getAttribute("data-step")));
+          if (b.hasAttribute("data-step")) setActive(activeIdx + Number(b.getAttribute("data-step")));
         });
       }
 
-      var ray = new T.Raycaster(), mv = new T.Vector2(), hovIdx = -1, down = null;
+      if (stageAutoBtn) {
+        stageAutoBtn.onclick = function () {
+          autoCycle = !autoCycle;
+          stageAutoBtn.textContent = autoCycle ? "❚❚" : "▶";
+        };
+      }
+
+      addEventListener("keydown", function (e) {
+        if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+        if (e.key === "ArrowLeft") setActive(activeIdx - 1);
+        else if (e.key === "ArrowRight") setActive(activeIdx + 1);
+      });
+
+      var ray = new T.Raycaster(), mv = new T.Vector2(), hovIdx = -1, stageHover = false, down = null;
+      stage.addEventListener("pointerenter", function () { stageHover = true; });
+      stage.addEventListener("pointerleave", function () { stageHover = false; hovIdx = -1; });
       function pick(e) {
         var r = canvas.getBoundingClientRect();
         mv.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
@@ -1988,10 +1997,26 @@
       function frame(ts) {
         var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts; var t = ts * .001;
         ctl.update();
+        if (autoCycle && !stageHover && !down) {
+          autoTimer += dt;
+          if (autoTimer > 5.5) setActive(activeIdx + 1);
+        }
         var kLerp = Math.min(1, 6.5 * dt);
+        var prevIdx = (activeIdx - 1 + N) % N;
+        var nextIdx = (activeIdx + 1) % N;
+        var slotOf = {};
+        slotOf[prevIdx] = 0; slotOf[activeIdx] = 1; slotOf[nextIdx] = 2;
+
         monoliths.forEach(function (m, i) {
-          var rel = (i - activeIdx + 4) % 3;
-          var slot = SLOTS[rel];
+          var sIdx = slotOf.hasOwnProperty(i) ? slotOf[i] : -1;
+          if (sIdx < 0) {
+            m.grp.position.lerp(HIDDEN_POS, kLerp);
+            m.grp.scale.lerp(new T.Vector3(.001, .001, .001), kLerp);
+            if (m.grp.scale.x < .02) m.grp.visible = false;
+            return;
+          }
+          m.grp.visible = true;
+          var slot = SLOTS[sIdx];
           var isHov = (hovIdx === i);
           var isCenter = (i === activeIdx);
           var targetPos = slot.pos.clone();
@@ -2005,11 +2030,12 @@
 
           var end = new T.Vector3(m.grp.position.x, m.grp.position.y - 1.32, m.grp.position.z);
           var mid = new T.Vector3(m.grp.position.x * .45, -1.62, (anchorPos.z + m.grp.position.z) * .5);
-          beams[i].curve.v1.copy(mid);
-          beams[i].curve.v2.copy(end);
-          beams[i].mesh.geometry.dispose();
-          beams[i].mesh.geometry = new T.TubeGeometry(beams[i].curve, 20, isCenter ? .018 : .012, 6, false);
-          beams[i].mesh.material.opacity = isCenter ? .78 : (isHov ? .55 : .24);
+          beams[sIdx].curve.v1.copy(mid);
+          beams[sIdx].curve.v2.copy(end);
+          beams[sIdx].mesh.geometry.dispose();
+          beams[sIdx].mesh.geometry = new T.TubeGeometry(beams[sIdx].curve, 20, isCenter ? .018 : .012, 6, false);
+          beams[sIdx].mesh.material.color.set(m.proj.col);
+          beams[sIdx].mesh.material.opacity = isCenter ? .78 : (isHov ? .55 : .24);
         });
         pulses.forEach(function (pl) { pl.t = (pl.t + dt * pl.speed) % 1; pl.curve.getPointAt(pl.t, pl.mesh.position); });
         stars.rotation.y = t * .015;
