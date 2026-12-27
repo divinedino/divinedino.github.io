@@ -1248,9 +1248,7 @@
         <div class="stage-label">
           <div class="stage-nav" id="stageNav">
             <button type="button" data-step="-1" aria-label="Previous project">‹ Prev</button>
-            <span id="stageCount" style="padding:0 6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#e2e8f0">01 / 09</span>
             <button type="button" data-step="1" aria-label="Next project">Next ›</button>
-            <button type="button" id="stageAutoBtn" aria-label="Toggle auto-cycle" style="color:#7cc4ff">❚❚</button>
           </div>
         </div>
       </div>
@@ -1843,6 +1841,7 @@
         draw(null);
         if (p.img) {
           var im = new Image();
+          if (/^https?:\/\//i.test(p.img)) im.crossOrigin = "anonymous";
           im.onload = function () { draw(im); };
           im.src = p.img;
         }
@@ -1924,7 +1923,7 @@
         var p = m.proj;
         stageCard.style.borderColor = p.col + "66";
         stageCard.innerHTML =
-          "<div class=\"stage-card-head\"><span class=\"stage-card-badge\" style=\"color:" + esc(p.col) + "\">PROJECT " + pad2(idx + 1) + " / " + pad2(N) + " • " + esc(p.tag) + "</span></div>" +
+          "<div class=\"stage-card-head\"><span class=\"stage-card-badge\" style=\"color:" + esc(p.col) + "\">" + esc(p.tag) + "</span></div>" +
           "<div class=\"stage-card-title\">" + esc(p.t) + "</div>" +
           "<p class=\"stage-card-desc\">" + esc(p.d) + "</p>" +
           "<div class=\"stage-card-tags\">" + p.c.slice(0, 4).map(function (x) { return "<span>" + esc(x) + "</span>" }).join("") + "</div>" +
@@ -1932,8 +1931,6 @@
           "<button type=\"button\" class=\"stage-card-cta\" data-jump=\"" + esc(p.id) + "\">View Project →</button>" +
           (p.live ? "<a class=\"stage-card-cta sec\" href=\"" + esc(p.live) + "\" target=\"_blank\" rel=\"noopener\">Live ↗</a>" : (p.repo ? "<a class=\"stage-card-cta sec\" href=\"" + esc(p.repo) + "\" target=\"_blank\" rel=\"noopener\">Repo ↗</a>" : "")) +
           "</div>";
-
-        if (stageCount) stageCount.textContent = pad2(idx + 1) + " / " + pad2(N);
       }
 
       function setActive(idx) {
